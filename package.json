@@ -1,6 +1,6 @@
 {
   "name": "@cad0p/pi-bash-timeout",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Wraps pi's built-in bash tool with a 120s default timeout — preserves the stock renderer and delegates execution to the built-in implementation.",
   "publishConfig": {
     "access": "public",
