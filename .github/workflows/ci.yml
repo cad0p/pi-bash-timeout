@@ -31,3 +31,5 @@ jobs:
         run: ./node_modules/.bin/biome check extensions/
       - name: Type check
         run: ./node_modules/.bin/tsc --noEmit
+      - name: Test
+        run: node --test extensions/**/*.test.ts
