@@ -50,7 +50,7 @@ pi.registerTool({
       ...params,
       timeout: params.timeout ?? DEFAULT_TIMEOUT_SECONDS,
     };
-    const bashTool = createBashToolDefinition(ctx.cwd);
+    const bashTool = createBashToolDefinition(ctx.cwd, resolveShellOptions(pi));
     return bashTool.execute(toolCallId, effectiveParams, signal, onUpdate, ctx);
   },
 });
@@ -62,17 +62,20 @@ Key points:
 - Spreading it and overriding only `execute` keeps every other field the built-in default.
 - `ctx.cwd` scopes execution to the correct project directory regardless of where pi was launched.
 - `ToolDefinition.execute` takes 5 params (including `ctx`), unlike `AgentTool.execute` which takes 4 — we pass `ctx` through.
+- Because re-registering `bash` **replaces** the built-in definition, the shell options pi's own session builds must be re-created too: `resolveShellOptions()` reads `pi.getSettings()` on every call and passes `shellPath` (with `~` expanded, as `SettingsManager.getShellPath()` does) and `commandPrefix` (from `shellCommandPrefix`) to `createBashToolDefinition()`. Without that the user's `shellPath` — for example a scoped shell wrapper — and `shellCommandPrefix` are silently ignored.
 
 ## Requirements
 
-- **pi 0.74+** with at least one model provider configured.
+- **pi 0.99+** with at least one model provider configured (needed for `pi.getSettings()`).
 - Peer dependencies (the source of truth is `package.json` `peerDependencies`):
-  - `@earendil-works/pi-coding-agent >=0.74.0`
+  - `@earendil-works/pi-coding-agent >=0.99.0`
   - `typebox ^1.0.0` (used to declare the tool's parameter schema; bundled with pi but listed explicitly so a standalone install resolves correctly).
 
 ## Configuration
 
 The default timeout is hardcoded to 120 seconds. To change it, edit `DEFAULT_TIMEOUT_SECONDS` in `extensions/pi-bash-timeout/index.ts` and rebuild/reinstall.
+
+`shellPath` and `shellCommandPrefix` from `settings.json` are honoured exactly like the built-in bash tool honours them, and are re-read on every command, so a `/settings` change applies without a restart.
 
 ## Publishing
 
