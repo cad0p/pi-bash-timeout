@@ -8,6 +8,10 @@ All notable changes to this project will be documented in this file.
 <!-- Add your curated release notes here. -->
 <!-- USER-EDITABLE SECTION END -->
 
+### 🐛 Bug Fixes
+
+- Honour shellPath and shellCommandPrefix settings (closes #5)
+
 ### 📚 Documentation
 
 - Add one-time npm trusted publishing setup instructions ([#1](https://github.com/cad0p/pi-bash-timeout/pull/1))
