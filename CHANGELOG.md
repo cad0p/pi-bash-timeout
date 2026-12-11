@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 ## [0.1.1] - 2026-12-11
 
 <!-- USER-EDITABLE SECTION START -->
-<!-- Add your curated release notes here. -->
+The wrapped `bash` tool now receives the same shell options pi builds its built-in bash tool with, so the user's `shellPath` and `shellCommandPrefix` settings apply again (issue #5). Resolved from `pi.getSettings()` on every call, with a leading `~` in `shellPath` expanded like `SettingsManager.getShellPath()` does. The 120 s default timeout is unchanged. Requires pi 0.99+ (`ExtensionAPI.getSettings()`).
 <!-- USER-EDITABLE SECTION END -->
 
 ### 🐛 Bug Fixes
